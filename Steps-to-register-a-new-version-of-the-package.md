@@ -9,7 +9,7 @@
   - This creates a GitHub tag; doesn’t affect Julia pkg version (the @JuliaRegistrator register command does this)
 * To ensure the API is using the most up-to-date Julia package version, first make a new branch, then go to REopt_API, Julia terminal:
   - julia> cd("julia_src")
-  - (@v1.7) pkg> ativate .
+  - (@v1.7) pkg> activate .
   - (julia_src) pkg> update REopt
   - Make sure this update doesn't break tests, then add a PR for merging into develop and eventually master
 
