@@ -9,4 +9,5 @@ Access is denied.`
 To address this, determine the path to `ssc.dll` and then include the following two lines in your script after `using REopt` and before creating a `Scenario`:
 
 `lib = "/path/to/ssc.dll"`
+
 `chmod(lib, filemode(lib) | 0o755)`     
