@@ -4,8 +4,8 @@
 * Delete the feature_branch once it's been merged into develop
 * Open PR: master <- develop - put the new version # (following [Semantic Versioning rules](https://semver.org)) in the name of the PR. In the description, link to the relevant (and now closed) PR(s) of develop <- [feature branch].
 * Update `CHANGELOG.md` with changes. Use new version # as header.
-* Important! Change the REopt version # manually in `Project.toml` - Will get a response from registrator bot.
-* If you've added a new dependency, the Julia Pkg manager won’t manually update the [compat] section of `Project.toml` (you will see the new dependency under [deps] but not [compat]). You must manually update [compat] with packages and version. You can use `pkg > st` to view the 
+* Important! Change the REopt version # manually in `Project.toml` 
+* If you've added a new dependency, the Julia Pkg manager won’t manually update the [compat] section of `Project.toml` (you will see the new dependency under [deps] but not [compat]). You must manually update [compat] with packages and version #(s). [See guidance here](https://pkgdocs.julialang.org/dev/compatibility/#Compatibility). 
 * Once merged into master, go to repo landing page → go to last merge commit → comment at bottom: @JuliaRegistrator register. 
 * Go to Releases → draft new release → create new tag → title and summary
   - Summary can be from the Changelog; title can be same as PR title
