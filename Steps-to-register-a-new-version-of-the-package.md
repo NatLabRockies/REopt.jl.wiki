@@ -3,7 +3,7 @@
 * Have at least one reviewer approve the PR
 * Delete the feature_branch once it's been merged into develop
 * Open PR: master <- develop 
-* Update changelog with changes and version
+* Update changelog with changes and new version #
 * Change version # manually in Project.toml! Compat section of Project.toml → if you add a new dependency, Julia Pkg manager won’t manually update [compat] section. Need to manually update this with packages and version!
   - Will get a response from registrator bot 
 * Once merged into master, come to landing page → go to last merge commit → comment at bottom: @JuliaRegistrator register. 
