@@ -1,6 +1,7 @@
 * Branch off of develop to make a feature_branch and add features/changes
 * Open PR: develop <- [feature_branch]
 * Have at least one reviewer approve the PR
+* Delete the feature_branch once it's been merged into develop
 * Open PR: master <- develop 
 * Update changelog with changes and version
 * Change version # manually in Project.toml! Compat section of Project.toml → if you add a new dependency, Julia Pkg manager won’t manually update [compat] section. Need to manually update this with packages and version!
