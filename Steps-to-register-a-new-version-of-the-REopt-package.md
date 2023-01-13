@@ -25,3 +25,4 @@
   - If all tests pass and PR is approved, merge develop <- [feature_branch] and deploy the develop branch to the development server to make sure it doesn't break deployment and for UI testing.
 * Create a PR for master <- develop
   - Update CHANGELOG with changes, make the header the new REopt_API version (this is distinct from the REopt.jl version)
+* Once merged, publish a new [release](https://github.com/NREL/REopt_API/releases) of the API with a description of the changes
