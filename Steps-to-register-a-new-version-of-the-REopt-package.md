@@ -10,7 +10,7 @@
 * Go to [Releases](https://github.com/NREL/REopt.jl/releases) → Draft new release 
   - Tag = version #  
   - Target = master
-  - Summary can be from the Changelog; title can be same as PR title
+  - Summary can be from the Changelog (or can use "Generate release notes" functionality); title can be same as PR title
   - This creates a GitHub tag; doesn’t affect Julia pkg version (the @JuliaRegistrator register command does this)
 * Important Note: The [REopt_API](https://github.com/NREL/REopt_API) calls a specified version of this REopt.jl package ([see here](https://github.com/NREL/REopt_API/blob/589e9f40e5eee74efe7f9c52d867069034826aef/julia_src/Manifest.toml#L693)), typically the officially-registered version. If you change or add inputs or outputs to REopt.jl, you'll need to update/add the linkages between the REopt_API and REopt.jl before updating the REopt.jl version used by the API. (See steps below)
 
