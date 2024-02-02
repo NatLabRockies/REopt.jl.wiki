@@ -20,7 +20,7 @@
 * Update the REopt.jl version (or branch, for testing) from within the Docker environment in **both** the `julia_src/highs` and `julia_src/xpress` directories (example below if is for highs):
   - `docker compose -f docker-compose.highs.yml up`
   - In the Docker plugin in VSCode or Docker Desktop: attach shell to the julia_api container. (If in VSCode, click the whale, right click the "julia_api" container and click "Attach Shell")
-  - In terminal in the shell: `cd("highs")`
+  - In terminal in the shell: `cd "highs"`
   - Spin up Julia and activate this directory: `julia --project=.`
   - Open package manager with `]`
   - Do one of the following:
