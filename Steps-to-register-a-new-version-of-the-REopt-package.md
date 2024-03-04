@@ -17,10 +17,9 @@
 # Steps for REopt_API
 * Branch off of REopt_API develop to make a feature_branch. Add or modify any inputs or outputs to align with the newly registered version of REopt.jl (see steps above). Create a draft PR for develop <- [feature_branch] (so that you can use GitHub's Actions to run tests). 
 * If any inputs or outputs are modified, make sure to make database migrations (`python manage.py makemigrations`, `python manage.py migrate`). 
-* Update the REopt.jl version (or branch, for testing) from within the Docker environment in **both** the `julia_src/highs` and `julia_src/xpress` directories (example below if is for highs):
-  - `docker compose -f docker-compose.highs.yml up`
+* Update the REopt.jl version (or branch, for testing) from within the Docker environment in the `julia_src/` directory:
+  - `docker compose up`
   - In the Docker plugin in VSCode or Docker Desktop: attach shell to the julia_api container. (If in VSCode, click the whale, right click the "julia_api" container and click "Attach Shell")
-  - In terminal in the shell: `cd "highs"`
   - Spin up Julia and activate this directory: `julia --project=.`
   - Open package manager with `]`
   - Do one of the following:
@@ -28,9 +27,6 @@
     - `pkg> add REopt#branchname` to point to your dev branch for testing, but ensure you "`update REopt`" prior to merging into develop.
     - `pkg> update` to reset any changes you may have accidentally made to the Manifest. 
   - Make sure your updates don't break any tests by pushing a commit to your Pull Request (will test in the highs environ) and running the `reoptjl.test.test_job_endpoint` and `reoptjl.test.test_http_endpoints` files.
-  - Note: when switching between the highs and xpress docker environments, you must do e.g.: 
-    - `docker compose -f docker-compose.highs.yml down -v`
-    - and then "re-build": `> docker compose -f docker-compose.xpress.yml build > docker compose -f docker-compose.xpress.yml up`
 
 * If all tests pass and PR is approved, merge develop <- [feature_branch] and deploy the develop branch to the development server to make sure it doesn't break deployment and for UI testing.
 * Create a PR for master <- develop
