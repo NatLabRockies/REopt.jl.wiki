@@ -33,3 +33,4 @@
   - Update CHANGELOG with changes, make the header the new REopt_API version (this is distinct from the REopt.jl version)
 * Once merged, publish a new [release](https://github.com/NREL/REopt_API/releases) of the API with a description of the changes. 
 * Deploy master to the development and staging servers 
+* Ensure any changes to defaults are also reflected in the web tool, and deployed at the same time as the API deploy
