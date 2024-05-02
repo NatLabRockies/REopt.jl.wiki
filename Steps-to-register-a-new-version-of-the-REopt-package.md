@@ -34,3 +34,9 @@
 * Once merged, publish a new [release](https://github.com/NREL/REopt_API/releases) of the API with a description of the changes. 
 * Deploy master to the development and staging servers 
 * Ensure any changes to defaults are also reflected in the web tool, and deployed at the same time as the API deploy
+
+# Additional Checklist
+* Post major updates on the Discussion board: https://github.com/NREL/REopt-Analysis-Scripts/discussions 
+* Ensure User Manual is updated with changes
+* Ensure the REopt.jl help text is updated and descriptive of model behavior
+* Ensure tooltips and defaults in the web tool reflect updates
