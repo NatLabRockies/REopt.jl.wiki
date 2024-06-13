@@ -38,6 +38,6 @@
 * Ensure any changes to defaults are also reflected in the web tool, and deployed at the same time as the API deploy
 
 # Additional Checklist
+* For anything that affects the web tool, ensure User Manual is updated with changes
 * Post major updates on the User Forum: https://github.com/NREL/REopt-Analysis-Scripts/discussions 
-* Ensure User Manual is updated with changes
 * Ensure tooltips and defaults in the web tool reflect updates
