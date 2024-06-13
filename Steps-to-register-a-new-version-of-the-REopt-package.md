@@ -1,5 +1,7 @@
 # Steps for REopt.jl
 * Branch off of REopt.jl develop to make a feature_branch and add features/changes
+* Ensure the REopt.jl help text/doc strings are updated and descriptive of model behavior. Add any new files to REopt.jl/docs. Writing up documentation and the tests can help inform development.
+* Ensure you include tests of new features/changes
 * Open PR: develop <- [feature_branch]
   - Have at least one reviewer approve the PR. Delete the feature_branch once it's been merged into develop
 * Open PR: master <- develop. Put the new version # (following [Semantic Versioning rules](https://semver.org)) in the name of the PR. In the description, link to the relevant (and now closed) PR(s) of develop <- [feature branch].
@@ -38,5 +40,4 @@
 # Additional Checklist
 * Post major updates on the User Forum: https://github.com/NREL/REopt-Analysis-Scripts/discussions 
 * Ensure User Manual is updated with changes
-* Ensure the REopt.jl help text is updated and descriptive of model behavior
 * Ensure tooltips and defaults in the web tool reflect updates
