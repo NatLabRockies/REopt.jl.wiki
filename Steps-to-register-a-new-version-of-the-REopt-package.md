@@ -17,8 +17,8 @@
 * Important Note: The [REopt_API](https://github.com/NREL/REopt_API) calls a specified version of this REopt.jl package ([see here](https://github.com/NREL/REopt_API/blob/589e9f40e5eee74efe7f9c52d867069034826aef/julia_src/Manifest.toml#L693)), typically the officially-registered version. If you change or add inputs or outputs to REopt.jl, you'll need to update/add the linkages between the REopt_API and REopt.jl before updating the REopt.jl version used by the API. (See steps below)
 
 # Steps for REopt_API
-* Branch off of REopt_API develop to make a feature_branch. Add or modify any inputs or outputs to align with the newly registered version of REopt.jl (see steps above). Create a draft PR for develop <- [feature_branch] (so that you can use GitHub's Actions to run tests). 
-* If any inputs or outputs are modified, make sure to make database migrations (`python manage.py makemigrations`, `python manage.py migrate`). 
+* Branch off of REopt_API develop to make a feature_branch. Add or modify any inputs or outputs to align with the newly registered version of REopt.jl (see steps above). 
+* Create a draft PR for develop <- [feature_branch] (so that you can use GitHub's Actions to run tests). 
 * Update the REopt.jl version (or branch, for testing) from within the Docker environment in the `julia_src/` directory:
   - `docker compose up`
   - In the Docker plugin in VSCode or Docker Desktop: attach shell to the julia_api container. (If in VSCode, click the whale, right click the "julia_api" container and click "Attach Shell")
@@ -29,6 +29,8 @@
     - `pkg> add REopt#branchname` to point to your dev branch for testing, but ensure you "`update REopt`" prior to merging into develop.
     - `pkg> update` to reset any changes you may have accidentally made to the Manifest. 
   - Make sure your updates don't break any tests by pushing a commit to your Pull Request (will test in the highs environ) and running the `reoptjl.test.test_job_endpoint` and `reoptjl.test.test_http_endpoints` files.
+* If any inputs or outputs are modified, make sure to make database migrations (`python manage.py makemigrations`, `python manage.py migrate`).
+* Think about web tool updates related to your branch: Did you change defaults, input or output names, or endpoints?, Do you need to update tooltips for inputs or outputs?, Do you need to update input or output fields? 
 
 * If all tests pass and PR is approved, merge develop <- [feature_branch] and deploy the develop branch to the development server to make sure it doesn't break deployment and for UI testing.
 * Create a PR for master <- develop
@@ -40,4 +42,3 @@
 # Additional Checklist
 * For anything that affects the web tool, ensure User Manual is updated with changes
 * Post major updates on the User Forum: https://github.com/NREL/REopt-Analysis-Scripts/discussions 
-* Ensure tooltips and defaults in the web tool reflect updates
