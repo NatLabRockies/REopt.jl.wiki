@@ -36,7 +36,7 @@
 * Ensure any changes to defaults are also reflected in the web tool, and deployed at the same time as the API deploy
 
 # Additional Checklist
-* Post major updates on the Discussion board: https://github.com/NREL/REopt-Analysis-Scripts/discussions 
+* Post major updates on the User Forum: https://github.com/NREL/REopt-Analysis-Scripts/discussions 
 * Ensure User Manual is updated with changes
 * Ensure the REopt.jl help text is updated and descriptive of model behavior
 * Ensure tooltips and defaults in the web tool reflect updates
