@@ -31,9 +31,9 @@
     - `pkg> update` to reset any changes you may have accidentally made to the Manifest. 
   - Make sure your updates don't break any tests by pushing a commit to your Pull Request (will test in the highs environ) and running the `reoptjl.test.test_job_endpoint` and `reoptjl.test.test_http_endpoints` files.
 * As a final step in the PR: if any inputs or outputs are modified in any way (i.e., if any classes or fields in models.py are changed), make sure to make database migrations. Do `docker compose up` (potentially need to "`build`" first) from the root REopt_API directory, attach shell to the django container, and run `python manage.py makemigrations` and `python manage.py migrate`. A new migration file should appear under `reoptjl/migrations`
-
-* Think about web tool updates related to your branch: Did you change defaults, input or output names, or endpoints?, Do you need to update tooltips for inputs or outputs?, Do you need to update input or output fields? 
+ 
 * If all tests pass and PR is approved, merge develop <- [feature_branch] and deploy the develop branch to the development server to make sure it doesn't break deployment and for UI testing.
+* Think about web tool updates related to your branch: Did you change defaults, input or output names, or endpoints?, Do you need to update tooltips for inputs or outputs?, Do you need to update input or output fields? Work with the web tool team on these changes as soon as possible.
 * Create a PR for master <- develop
   - Update CHANGELOG with changes, make the header the new REopt_API version (this is distinct from the REopt.jl version)
   - Make sure the new REopt.jl version is (1) updated in `julia_src` as described above and (2) manually updated in `reoptjl/api` "meta" dictionary 
