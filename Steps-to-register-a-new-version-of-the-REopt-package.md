@@ -35,6 +35,7 @@
 * If all tests pass and PR is approved, merge develop <- [feature_branch] and deploy the develop branch to the development server to make sure it doesn't break deployment and for UI testing.
 * Create a PR for master <- develop
   - Update CHANGELOG with changes, make the header the new REopt_API version (this is distinct from the REopt.jl version)
+  - Make sure the new REopt.jl version is (1) updated in `julia_src` as described above and (2) manually updated in `reoptjl/api` "meta" dictionary 
 * Once merged, publish a new [release](https://github.com/NREL/REopt_API/releases) of the API with a description of the changes. 
 * Deploy master to the development and staging servers 
 * Ensure any changes to defaults are also reflected in the web tool, and deployed at the same time as the API deploy
