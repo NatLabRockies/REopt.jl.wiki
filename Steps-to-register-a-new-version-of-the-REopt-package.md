@@ -21,7 +21,7 @@
 * In `reoptjl/models.py`, add or modify any **inputs** or **outputs** to align with the changes made in REopt.jl (see steps above). 
 * Create a draft PR for develop <- [feature_branch] (so that you can use GitHub's Actions to run tests). 
 * Update the REopt.jl version (or branch, for testing) from within the Docker environment in the `julia_src/` directory:
-  - `docker compose up`
+  - `docker compose up` (see more [here](https://github.com/NREL/REopt_API/wiki/2.-Setup-for-Local-API-Development) on building Docker images)
   - In the Docker plugin in VSCode or Docker Desktop: attach shell to the julia_api container. (If in VSCode, click the whale, right click the "julia_api" container and click "Attach Shell")
   - Spin up Julia and activate this directory: `julia --project=.`
   - Open package manager with `]`
@@ -29,8 +29,8 @@
     - `pkg> update REopt` to update the version called by the API to the officially registered version. 
     - `pkg> add REopt#branchname` to point to your dev branch for testing, but ensure you "`update REopt`" prior to merging into develop.
     - `pkg> update` to reset any changes you may have accidentally made to the Manifest. 
-  - Make sure your updates don't break any tests by pushing a commit to your Pull Request (will test in the highs environ) and running the `reoptjl.test.test_job_endpoint` and `reoptjl.test.test_http_endpoints` files.
-* If any inputs or outputs are modified in any way (i.e., if any classes or fields in models.py are changed), make sure to make database migrations. Do `docker compose up` (potentially need to "`build`" first) from the root REopt_API directory, attach shell to the django container, and run `python manage.py makemigrations` and `python manage.py migrate`. A new migration file should appear under `reoptjl/migrations`
+* If any inputs or outputs are modified in any way (i.e., if any classes or fields in models.py are changed), make sure to make database migrations. Do `docker compose up` (potentially need to "`build`" first) from the root REopt_API directory, attach shell to the django or celery container, and run `python manage.py makemigrations` and `python manage.py migrate`. A new migration file should appear under `reoptjl/migrations`. 
+*  Make sure your updates don't break any tests by pushing a commit to your Pull Request (will test in the highs environ) and running the `reoptjl.test.test_job_endpoint` and `reoptjl.test.test_http_endpoints` files. 
  
 * If all tests pass and PR is approved, merge develop <- [feature_branch] and deploy the develop branch to the development server to make sure it doesn't break deployment and for UI testing.
 * Think about web tool updates related to your branch: Did you change defaults, input or output names, or endpoints?, Do you need to update tooltips for inputs or outputs?, Do you need to update input or output fields? Work with the web tool team on these changes as soon as possible.
