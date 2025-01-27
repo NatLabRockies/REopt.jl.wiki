@@ -29,7 +29,7 @@
     - `pkg> update REopt` to update the version called by the API to the officially registered version. 
     - `pkg> add REopt#branchname` to point to your dev branch for testing, but ensure you "`update REopt`" prior to merging into develop.
     - `pkg> update` to reset any changes you may have accidentally made to the Manifest. 
-* If any inputs or outputs are modified in any way (i.e., if any classes or fields in models.py are changed), make sure to make database migrations. Do `docker compose up` (potentially need to "`build`" first) from the root REopt_API directory, attach shell to the django or celery container, and run
+* If any inputs or outputs are modified in any way (i.e., if any classes or fields in models.py are changed), make sure to make database migrations. Do `docker compose up` (potentially need to "`build`" first) from the root REopt_API directory, attach shell to the django or celery container, and run. If you cannot start the django or celery servers, in the root directory do `docker compose down -v`, then `docker compose build` and repeat the steps.
 ```
 python manage.py makemigrations
 python manage.py migrate
