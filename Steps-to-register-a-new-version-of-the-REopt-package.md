@@ -17,7 +17,7 @@
 * Important Note: The [REopt_API](https://github.com/NREL/REopt_API) calls a specified version of this REopt.jl package ([see here](https://github.com/NREL/REopt_API/blob/589e9f40e5eee74efe7f9c52d867069034826aef/julia_src/Manifest.toml#L693)), typically the officially-registered version. If you change or add inputs or outputs to REopt.jl, you'll need to update/add the linkages between the REopt_API and REopt.jl before updating the REopt.jl version used by the API. (See steps below)
 
 # Steps for REopt_API
-* Branch off of REopt_API develop to make a feature_branch. 
+* Branch off of REopt_API develop to make a feature-branch. 
 * In `reoptjl/models.py`, add or modify any **inputs** or **outputs** to align with the changes made in REopt.jl (see steps above). 
 * Create a draft PR for develop <- [feature_branch] (so that you can use GitHub's Actions to run tests). 
 * To update the REopt.jl version (or branch, for testing) from within the Docker environment in the `julia_src/` directory:
