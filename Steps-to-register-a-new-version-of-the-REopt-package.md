@@ -1,7 +1,10 @@
 # Steps for REopt.jl
 * Branch off of REopt.jl develop to make a feature_branch and add features/changes
-* Ensure the REopt.jl help text/doc strings are updated and descriptive of model behavior. Add any new files to REopt.jl/docs. Writing up documentation and the tests can help inform development.
-* Ensure you include tests of new features/changes
+* Non-exhaustive list of things to consider in your development:
+     * Ensure you include tests of new features/changes
+     * Ensure the REopt.jl help text/doc strings are updated and descriptive of model behavior. Add any new files to REopt.jl/docs. Writing up documentation and the tests can help inform development.
+     * Check if your changes require updates to the `function initial_capex_no_incentives()` or `function proforma_results()`
+     * Check if your changes require updates to the results downloads Excel or Proforma Excel code, both are which are in REopt_API
 * Open PR: develop <- [feature_branch]
   - Have at least one reviewer approve the PR. Delete the feature_branch once it's been merged into develop
 * Open PR: master <- develop. Put the new version # (following [Semantic Versioning rules](https://semver.org)) in the name of the PR. In the description, link to the relevant (and now closed) PR(s) of develop <- [feature branch].
