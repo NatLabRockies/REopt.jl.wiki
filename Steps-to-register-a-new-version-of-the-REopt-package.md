@@ -11,7 +11,20 @@
   - Update the develop branch `CHANGELOG.md` with changes. Use new REopt version # as the header.
   - Important! Change the REopt version # manually in `Project.toml` 
   - If you've added a new dependency, the Julia Pkg manager won’t manually update the [compat] section of `Project.toml` (you will see the new dependency under [deps] but not [compat]). You must manually update [compat] with packages and version #(s). [See guidance here](https://pkgdocs.julialang.org/dev/compatibility/#Compatibility). 
-* Once merged into master, go to repo landing page → go to last merge commit → comment at bottom: @JuliaRegistrator register. 
+* Once merged into master, go to repo landing page → go to last merge commit → comment at bottom: @JuliaRegistrator register. Note:
+  - If you are updating a Minor version, e.g. 0.52.0 to 0.53.0, and REopt.jl is still not a "stable" package (1.0 +), the JuliaRegistrator requires an explanation of the "breaking change", i.e.:
+```
+@JuliaRegistrator register
+
+Release notes:
+- Non-breaking release note 1
+
+## Breaking changes
+
+- Explanation of breaking change, ideally with upgrade tips
+- ...
+```
+
 * Go to [Releases](https://github.com/NREL/REopt.jl/releases) → Draft new release 
   - Tag = version #  
   - Target = master
