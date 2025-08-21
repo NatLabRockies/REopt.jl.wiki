@@ -37,8 +37,8 @@ Release notes:
 * In `reoptjl/models.py`, add or modify any **inputs** or **outputs** to align with the changes made in REopt.jl (see steps above). 
 * Create a draft PR for develop <- [feature_branch] (so that you can use GitHub's Actions to run tests). 
 * To update the REopt.jl version (or branch, for testing) from within the Docker environment in the `julia_src/` directory:
-  - Run from the REopt_API directory: `docker compose up` (see more [here](https://github.com/NREL/REopt_API/wiki/2.-Setup-for-Local-API-Development) on building Docker images)
-  - In the Docker plugin in VSCode or Docker Desktop: attach shell to the `julia_api` container. (If in VSCode, click the whale, right click the `julia_api` container and click "Attach Shell")
+  - Run from the REopt_API directory: `docker compose build` (if not built already), `docker compose up` (see more [here](https://github.com/NREL/REopt_API/wiki/2.-Setup-for-Local-API-Development) on building Docker images)
+  - In the Docker plugin in VSCode or Docker Desktop: attach shell to the `julia_api` container. (If in VSCode, click the whale (or container symbol), right click the `julia_api` container and click "Attach Shell")
   - Spin up Julia and activate this directory with: `julia --project=.`
   - Open package manager with `]`
   - Do one of the following:
