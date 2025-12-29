@@ -1,4 +1,5 @@
-## Multiple PRs are in progress and ready to review to significantly expand the capabilities of the CHP module in REopt:
+### CHP Expansion Project
+Multiple PRs are in progress and ready to review to significantly expand the capabilities of the CHP module in REopt:
 - https://github.com/orgs/NREL/projects/187
 
 ### Branch: multiple-chps
