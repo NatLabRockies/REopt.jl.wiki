@@ -7,7 +7,7 @@ Multiple PRs are in progress and ready to review to significantly expand the cap
 **Brief Summary:** Add the ability to include multiple CHPs in a single evaluation, using the same approach as the current multiple-PVs framework for which a list of dictionaries is provided to define each CHP inputs. This enables the ability to model different technologies represented by the CHP module, especially with the additional modeling features that are developed in the branches described below.
 
 ### Branch: chp-prodfactor
-**Status:** Ready for Review
+**Status:** Ready for Review  
 **Brief Summary:** Add an input for CHP production_factor_series to be able to use CHP to model technologies such as hydropower, geothermal (maybe not needed), and nuclear (maybe not needed) which have a timeseries limiting maximum production relative to the capacity rating.
 
 ### Branch: offgrid-chp
@@ -23,9 +23,9 @@ Multiple PRs are in progress and ready to review to significantly expand the cap
 **Brief Summary:** Add optional ramp rate limitation to CHP, so that it can only increase or decrease electric production by a limited amount in consecutive time steps.
 
 ### Branch: avoid-chp-binaries
-**Status:** Ready for Review
+**Status:** Ready for Review  
 **Brief Summary:** Model efficiency/speed improvement to avoid CHP timeseries binary decision variables if they are not needed; an example scenario is if efficiency is not a function of loading and minimum turndown fraction is 0.
 
 ### Branch: boiler-steamturbine
-**Status:** Ready for Review
+**Status:** Ready for Review  
 **Brief Summary:** Fix an issue with Boiler plus SteamTurbine results.
