@@ -28,4 +28,4 @@ Multiple PRs are in progress and ready to review to significantly expand the cap
 
 ### Branch: boiler-steamturbine
 **Status:** Ready for Review  
-**Brief Summary:** Fix an issue with Boiler plus SteamTurbine results.
+**Brief Summary:** Fix an issue with Boiler plus SteamTurbine results which came up when running a test to evaluate a technology like nuclear or geothermal where the Boiler represents the heat source/reactor (steam generation) and the SteamTurbine represents the heat-to-electric conversion device which could be a steam turbine, organic rankine cycle (ORC), reversible heat pump, etc.
