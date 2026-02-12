@@ -25,19 +25,19 @@ Release notes:
 - ...
 ```
 
-* Go to [Releases](https://github.com/NREL/REopt.jl/releases) → Draft new release 
+* Go to [Releases](https://github.com/NatLabRockies/REopt.jl/releases) → Draft new release 
   - Tag = version #  
   - Target = master
   - Summary can be from the Changelog (or can use "Generate release notes" functionality); title can be same as PR title
   - This creates a GitHub tag; doesn’t affect Julia pkg version (the @JuliaRegistrator register command does this)
-* Important Note: The [REopt_API](https://github.com/NREL/REopt_API) calls a specified version of this REopt.jl package ([see here](https://github.com/NREL/REopt_API/blob/589e9f40e5eee74efe7f9c52d867069034826aef/julia_src/Manifest.toml#L693)), typically the officially-registered version. If you change or add inputs or outputs to REopt.jl, you'll need to update/add the linkages between the REopt_API and REopt.jl before updating the REopt.jl version used by the API. (See steps below)
+* Important Note: The [REopt_API](https://github.com/NatLabRockies/REopt_API) calls a specified version of this REopt.jl package ([see here](https://github.com/NatLabRockies/REopt_API/blob/589e9f40e5eee74efe7f9c52d867069034826aef/julia_src/Manifest.toml#L693)), typically the officially-registered version. If you change or add inputs or outputs to REopt.jl, you'll need to update/add the linkages between the REopt_API and REopt.jl before updating the REopt.jl version used by the API. (See steps below)
 
 # Steps for REopt_API
 * Branch off of REopt_API develop to make a feature-branch (do not use underscores in your branch name)
 * In `reoptjl/models.py`, add or modify any **inputs** or **outputs** to align with the changes made in REopt.jl (see steps above). 
 * Create a draft PR for develop <- [feature_branch] (so that you can use GitHub's Actions to run tests). 
 * To update the REopt.jl version (or branch, for testing) from within the Docker environment in the `julia_src/` directory:
-  - Run from the REopt_API directory: `docker compose build` (if not built already), `docker compose up` (see more [here](https://github.com/NREL/REopt_API/wiki/2.-Setup-for-Local-API-Development) on building Docker images)
+  - Run from the REopt_API directory: `docker compose build` (if not built already), `docker compose up` (see more [here](https://github.com/NatLabRockies/REopt_API/wiki/2.-Setup-for-Local-API-Development) on building Docker images)
   - In the Docker plugin in VSCode or Docker Desktop: attach shell to the `julia_api` container. (If in VSCode, click the whale (or container symbol), right click the `julia_api` container and click "Attach Shell")
   - Spin up Julia and activate this directory with: `julia --project=.`
   - Open package manager with `]`
@@ -60,10 +60,10 @@ Note: If you cannot start the django or celery servers, in the root directory do
 * Create a PR for master <- develop
   - Update CHANGELOG with changes, make the header the new REopt_API version (this is distinct from the REopt.jl version)
   - Make sure the new REopt.jl version is (1) updated in `julia_src` as described above and (2) manually updated in `reoptjl/api` "meta" dictionary 
-* Once merged, publish a new [release](https://github.com/NREL/REopt_API/releases) of the API with a description of the changes. 
+* Once merged, publish a new [release](https://github.com/NatLabRockies/REopt_API/releases) of the API with a description of the changes. 
 * Deploy master to the development and staging servers 
 * Ensure any changes to defaults are also reflected in the web tool, and deployed at the same time as the API deploy
 
 # Additional Checklist
 * For anything that affects the web tool, ensure User Manual is updated with changes
-* Post major updates on the User Forum: https://github.com/NREL/REopt-Analysis-Scripts/discussions 
+* Post major updates on the User Forum: https://github.com/NatLabRockies/REopt-Analysis-Scripts/discussions 
