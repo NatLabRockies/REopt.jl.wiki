@@ -3,19 +3,21 @@
      * Keep the feature_branch up to date with master periodically, and right before opening a PR
 * Non-exhaustive list of things to consider in your development:
      * Ensure you include tests of new features/changes
-     * Ensure the REopt.jl help text/doc strings are updated and descriptive of model behavior. Add any new files to REopt.jl/docs. Writing up documentation and the tests can help inform development.
+     * Ensure the REopt.jl help text/doc strings are updated and descriptive of model behavior, and the `CHANGELOG.md` file is updated under the title of [feature_branch]. Add any new files to REopt.jl/docs. Writing up documentation and the tests can help inform development.
      * Check if your changes require updates to the `function initial_capex_no_incentives()` or `function proforma_results()`
      * Check if your **changes** require updates to the **inputs, outputs**, and/or results downloads Excel or Proforma Excel code, both are which are in [REopt_API](https://github.com/NatLabRockies/REopt_API) (see reoptjl/ -> models.py and custom_table_config.py, proforma/proforma_generator.py)
+     * If your changes require update to the REopt_API (for whenever the API updates the version of REopt.jl that it uses), either flag this in the PR comment for another developer to help update the API or you can make the API updates yourself.
 * Open PR: master <- [feature_branch]
   - Have copilot first do a "lite" review and address comments before adding a person reviewer.
   - Have at least one person reviewer approve the PR. 
-  - If you've added a new dependency, the Julia Pkg manager won’t manually update the [compat] section of `Project.toml` (you will see the new dependency under [deps] but not [compat]). You must manually update [compat] with packages and version #(s). [See guidance here](https://pkgdocs.julialang.org/dev/compatibility/#Compatibility). 
-  - Delete the feature_branch once it's been merged into master
-* Once merged into master, 
-  - Put the new version # (following [Semantic Versioning rules](https://semver.org)) in the name of the PR. In the description, link to the relevant (and now closed) PR(s) of develop <- [feature branch].
-  - Update the develop branch `CHANGELOG.md` with changes. Use new REopt version # as the header.
-  - Important! Change the REopt version # manually in `Project.toml` 
-  - Once ready to publish a new release, go to repo landing page → go to last merge commit → comment at bottom: @JuliaRegistrator register. Note:
+  - If you've added a new dependency, the Julia Pkg manager won’t manually update the [compat] section of `Project.toml` (you will see the new dependency under [deps] but not [compat]). You must manually update [compat] with packages and version #(s). [See guidance here](https://pkgdocs.julialang.org/dev/compatibility/#Compatibility).
+  - Merge the [feature_branch] section of the CHANGELOG.md with the existing master "Pre-release" section if it exists, or if it doesn't exist then update the CHANGELOG.md heading to "Pre-release" before merging.
+  - Merge into master, then delete the feature_branch at the bottom of the closed PR.
+  - Note, this does not yet publicly release a new REopt.jl version in Julia (see next step).
+* Once a new version release is wanted (possibly after multiple feature_branch merges), an admin can help update the master branch with:
+  - Change the CHANGELOG.md heading with the new version # (following [Semantic Versioning rules](https://semver.org)).
+  - Change the REopt version # manually in `Project.toml`.
+  - Go to repo landing page → go to last merge commit → comment at bottom: `@JuliaRegistrator register`. Note:
   - If you are updating a Minor version, e.g. 0.52.0 to 0.53.0, and REopt.jl is still not a "stable" package (1.0 +), the JuliaRegistrator requires an explanation of the "breaking change", i.e.:
 ```
 @JuliaRegistrator register
