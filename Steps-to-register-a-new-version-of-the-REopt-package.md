@@ -70,7 +70,7 @@ Note: If you cannot start the django or celery servers, in the root directory do
   - Make sure the new REopt.jl version is updated in `julia_src` as described above  
 * Ensure any changes to defaults are also reflected in the web tool, and deployed at the same time as the API deploy
 * Merge into master and then wait for the CI Actions to pass. This has not yet deployed the API to production (see next step).
-* Once ready to deploy to production (and CI Actions tests have passed), merge the branch's PR in the mirrored repository to auto-deploy to staging then production
+* **Once ready to deploy to production (and CI Actions tests have passed), merge the branch's PR in the mirrored repository to auto-deploy to staging then production**
 * Once merged, publish a new [release](https://github.com/NatLabRockies/REopt_API/releases) of the API with a description of the changes.
 
 # Additional Checklist
