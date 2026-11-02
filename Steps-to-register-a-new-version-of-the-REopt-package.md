@@ -48,6 +48,7 @@ Release notes:
   - In the Docker plugin in VSCode or Docker Desktop: attach shell to the `julia_api` container. (If in VSCode, click the whale (or container symbol), right click the `julia_api` container and click "Attach Shell")
   - Spin up Julia and activate this directory with: `julia --project=.`
   - Open package manager with `]`
+  - Run this command: `registry rm General; registry add General` (really two commands in a single line).
   - Do one of the following:
     - `pkg> update REopt` to update the version called by the API to the officially registered version. 
     - `pkg> add REopt#branchname` to point to your dev branch for testing
